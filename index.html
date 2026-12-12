@@ -403,7 +403,7 @@
     <button class="arch-toggle-btn" onclick="openArchModal('agent5')">
       <span>📐</span> 아키텍처 보기 <span class="arch-chip">모달로 펼치기 ↗</span>
     </button>
-    <button class="arch-toggle-btn scoring-logic-btn" onclick="router.go('risk-scoring')" style="background:linear-gradient(135deg,#4C1D95,#7C3AED);color:#fff;border:none;border-radius:10px;margin-right:24px;padding:9px 22px;font-weight:700;font-size:14px;gap:8px;display:flex;align-items:center;">
+    <button class="arch-toggle-btn scoring-logic-btn" onclick="router.go('risk-scoring')" style="background:#5D36FF;color:#fff;border:none;border-radius:10px;margin-right:24px;padding:9px 22px;font-weight:700;font-size:14px;gap:8px;display:flex;align-items:center;">
       ⚖️ 리스크 Scoring 로직 보기 ↗
     </button>
   </div>
@@ -415,7 +415,7 @@
 <section id="risk-scoring" class="page">
   <header class="page-header">
     <button class="btn-back" onclick="router.go('agent5')">← Agent 5으로</button>
-    <h1 class="agent-title" style="background:linear-gradient(135deg,#6D28D9,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+    <h1 class="agent-title" >
       ⚖️ 납기 리스크 Scoring 로직
     </h1>
     <div class="demo-controls" style="gap:10px">
@@ -426,10 +426,10 @@
   <div class="scoring-page" style="flex:1;overflow-y:auto;padding:28px 40px;display:flex;flex-direction:column;gap:24px;background:var(--sap-darker);">
 
     <!-- Formula Overview -->
-    <div class="scoring-formula-card" style="background:linear-gradient(135deg,#1a0a3a,#2d1060);border:2px solid var(--joule-3);border-radius:16px;padding:28px 36px;">
-      <div style="font-size:13px;font-weight:700;color:var(--joule-5);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;">리스크 종합 점수 공식</div>
+    <div class="scoring-formula-card" style="background:#FFFFFF;border:1px solid #D9DFE6;border-radius:16px;padding:24px 32px;">
+      <div style="font-size:15px;font-weight:700;color:#1D2D3E;margin-bottom:14px;">리스크 종합 점수 공식</div>
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <div style="background:rgba(124,58,237,0.2);border:1.5px solid var(--joule-3);border-radius:10px;padding:14px 24px;font-size:20px;font-weight:800;color:#fff;font-family:Consolas,monospace;letter-spacing:0.5px;">
+        <div style="background:#F5F2FF;border:1px solid #D6CCFF;border-radius:10px;padding:14px 24px;font-size:20px;font-weight:700;color:#1D2D3E;font-family:Consolas,monospace;">
           Risk Score = Σ (Factor × Weight)
         </div>
         <div style="color:var(--sap-text-muted);font-size:14px;line-height:1.7;">
@@ -443,7 +443,7 @@
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;">
 
       <!-- Factor 1: OTD Rate -->
-      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-top:4px solid #E9730C;border-radius:12px;padding:20px;">
+      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-radius:12px;padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <span style="font-size:13px;font-weight:700;color:#ffb86c;">📦 OTD 이행률</span>
           <span style="background:#E9730C;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;">가중치 40%</span>
@@ -463,7 +463,7 @@
       </div>
 
       <!-- Factor 2: Delay Trend -->
-      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-top:4px solid #BB0000;border-radius:12px;padding:20px;">
+      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-radius:12px;padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <span style="font-size:13px;font-weight:700;color:#ff6464;">📉 지연 추이</span>
           <span style="background:#BB0000;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;">가중치 25%</span>
@@ -483,7 +483,7 @@
       </div>
 
       <!-- Factor 3: Urgency -->
-      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-top:4px solid #0070F2;border-radius:12px;padding:20px;">
+      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-radius:12px;padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <span style="font-size:13px;font-weight:700;color:#5aafff;">⏱ 납기 긴박도</span>
           <span style="background:#0070F2;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;">가중치 20%</span>
@@ -503,7 +503,7 @@
       </div>
 
       <!-- Factor 4: PO Confirmation -->
-      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-top:4px solid #0EC4D1;border-radius:12px;padding:20px;">
+      <div style="background:var(--sap-card);border:1.5px solid var(--sap-border);border-radius:12px;padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <span style="font-size:13px;font-weight:700;color:var(--sap-teal);">📋 PO 확인 여부</span>
           <span style="background:var(--sap-teal);color:#000;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;">가중치 15%</span>
@@ -565,7 +565,7 @@
       <div style="font-size:14px;font-weight:700;color:var(--sap-text);margin-bottom:16px;">🔢 실제 계산 예시 — BestRun 공급업체 Delta Co. (PO 4500019188)</div>
       <table style="width:100%;border-collapse:collapse;font-size:13px;">
         <thead>
-          <tr style="background:linear-gradient(135deg,#4C1D95,#7C3AED);">
+          <tr style="background:#5D36FF;">
             <th style="padding:10px 14px;text-align:left;color:#fff;font-weight:600;border-radius:0;">Factor</th>
             <th style="padding:10px 14px;color:#fff;font-weight:600;text-align:center;">측정값</th>
             <th style="padding:10px 14px;color:#fff;font-weight:600;text-align:center;">가중치</th>
@@ -612,7 +612,7 @@
     <div style="background:var(--sap-card);border:1px solid var(--sap-border);border-radius:12px;padding:22px 28px;">
       <div style="font-size:14px;font-weight:700;color:var(--sap-text);margin-bottom:14px;">🔄 실시간 Scoring 데이터 파이프라인</div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div style="background:linear-gradient(135deg,#4C1D95,#7C3AED);border-radius:8px;padding:10px 16px;color:#fff;font-size:12px;font-weight:600;">✦ Joule Work<br>대화 요청</div>
+        <div style="background:#5D36FF;border-radius:8px;padding:10px 16px;color:#fff;font-size:12px;font-weight:600;">✦ Joule Work<br>대화 요청</div>
         <span style="color:var(--sap-teal);font-size:20px;">→</span>
         <div style="background:rgba(0,189,165,0.15);border:1.5px solid #00BDA5;border-radius:8px;padding:10px 16px;color:#00e5c9;font-size:12px;font-weight:600;">ERP MCP<br>Client/Server</div>
         <span style="color:var(--sap-teal);font-size:20px;">→</span>

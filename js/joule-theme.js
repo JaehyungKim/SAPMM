@@ -24,6 +24,7 @@
     space: `<span class="j-rail-ico" style="width:22px;height:22px;-webkit-mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAABPElEQVR42u1ZwQ3DMAikXY3dbqsMQJdyP6mUSinGNsakCpKlqg98OvBxdojuuOMrHs75+LC2/b/t8DtNgIiEiIqykAEoV0CmAc4GRmugObL8GhjZ1/I24YHNEQm8Vn5pKC9mg4YT0BC2ZTIbNTJcwMqE041R0L8S8ALlkR52I4UeNcBnXqJM9hu1UPd/nkjYMV5XcHCZWqL0KgQWEGXel4Nnv6bHZmXiiqgjYORzpNkZmaJDwwnOhpxnGnw4GvJWww/PUVkM/f25iMJQ/mHQMCTAwPWoJR/3HAjtEPQA1/JJj/lpnTQw9qf19DftzwNGGifgpUOmpLUtIn2wRfbSeglcxUtoGu3iJRD0fIA013FDbp75NIWVrPZqLQJfj9zZRqPpCbmCeXgJIcr36h5a/lm+mbJ/51jO6B1/HW9xuRTFTyb5owAAAABJRU5ErkJggg==);mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAABPElEQVR42u1ZwQ3DMAikXY3dbqsMQJdyP6mUSinGNsakCpKlqg98OvBxdojuuOMrHs75+LC2/b/t8DtNgIiEiIqykAEoV0CmAc4GRmugObL8GhjZ1/I24YHNEQm8Vn5pKC9mg4YT0BC2ZTIbNTJcwMqE041R0L8S8ALlkR52I4UeNcBnXqJM9hu1UPd/nkjYMV5XcHCZWqL0KgQWEGXel4Nnv6bHZmXiiqgjYORzpNkZmaJDwwnOhpxnGnw4GvJWww/PUVkM/f25iMJQ/mHQMCTAwPWoJR/3HAjtEPQA1/JJj/lpnTQw9qf19DftzwNGGifgpUOmpLUtIn2wRfbSeglcxUtoGu3iJRD0fIA013FDbp75NIWVrPZqLQJfj9zZRqPpCbmCeXgJIcr36h5a/lm+mbJ/51jO6B1/HW9xuRTFTyb5owAAAABJRU5ErkJggg==)"></span>`,
     agents: `<span class="j-rail-ico" style="width:20.5px;height:23px;-webkit-mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAuCAYAAAC1ZTBOAAABcElEQVR42u2Y0W2GMAyEr6gz0QHSpX4GOJYqA5il6AtUCBGS2E7EX2EpDwgIHxd8NgGeeEIVAYCsg3cEJIDlZPDOcLeA3ZZ2KRxsCbgYRrjjUm9DasLIxVKFDFiJqBc8nICRbypkXpuCM32vOUnBxIsxsSqm5GKlbHWdt0bGinJON0ippKQLpCj8ji0hmZF4HrBqSBZUIhpBVZCisCwx2JEKkoYmgwo1/6I73PgBYCxIhD7z2leBE4wrRxQSAIZCWK/Y4Ibjie7iplawUThtH2mpJOpWrTt5cMznpsZdfzK7WdBneirJUgsSx+qRmuvMzop8khmgYqjx9DJzzcOCsbl2qTjaBsNccSyWlHKB4GVBmv6Qmcuq/iv8dPC1107B6eR3d6vvs5eSowH0Z6eYrMe9cr75SsnhoE5p9AawvVDDXbugGcC3pgtqBToC+Io5Qyq7a6saVe/tW7WrsLZqE/BsR7/3xn4MVlpvOz/xb+IXIpXQEnBpuR4AAAAASUVORK5CYII=);mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACkAAAAuCAYAAAC1ZTBOAAABcElEQVR42u2Y0W2GMAyEr6gz0QHSpX4GOJYqA5il6AtUCBGS2E7EX2EpDwgIHxd8NgGeeEIVAYCsg3cEJIDlZPDOcLeA3ZZ2KRxsCbgYRrjjUm9DasLIxVKFDFiJqBc8nICRbypkXpuCM32vOUnBxIsxsSqm5GKlbHWdt0bGinJON0ippKQLpCj8ji0hmZF4HrBqSBZUIhpBVZCisCwx2JEKkoYmgwo1/6I73PgBYCxIhD7z2leBE4wrRxQSAIZCWK/Y4Ibjie7iplawUThtH2mpJOpWrTt5cMznpsZdfzK7WdBneirJUgsSx+qRmuvMzop8khmgYqjx9DJzzcOCsbl2qTjaBsNccSyWlHKB4GVBmv6Qmcuq/iv8dPC1107B6eR3d6vvs5eSowH0Z6eYrMe9cr75SsnhoE5p9AawvVDDXbugGcC3pgtqBToC+Io5Qyq7a6saVe/tW7WrsLZqE/BsR7/3xn4MVlpvOz/xb+IXIpXQEnBpuR4AAAAASUVORK5CYII=)"></span>`,
     panel: `<span class="j-rail-ico" style="width:23px;height:21px;-webkit-mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAqCAYAAADMKGkhAAAAxElEQVR42u2Z0QnCMBRFb4szuYAu1Q6QqXSAuJT+WNGQ2pdGEh+cA49CkpJDmlC4kQBMDIYxp+TZguuzdhEk3TtXKJWOfyC9VPS00pvyQ0Z6Stpukuak7bLRX8NyllKP87d9H4x7bNenrDxjsWRvq6N40TzWga3EVxdy9PoDQhxxxBFHHHHEEUccccQRRxzxVriJJ0ZDKNOLkElwXxySzlmf8dq09qLysdkvpY+ek9riuNllzOwi2LdepbS+RlHNVQrAGw9YuRCWMTFHfgAAAABJRU5ErkJggg==);mask-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAqCAYAAADMKGkhAAAAxElEQVR42u2Z0QnCMBRFb4szuYAu1Q6QqXSAuJT+WNGQ2pdGEh+cA49CkpJDmlC4kQBMDIYxp+TZguuzdhEk3TtXKJWOfyC9VPS00pvyQ0Z6Stpukuak7bLRX8NyllKP87d9H4x7bNenrDxjsWRvq6N40TzWga3EVxdy9PoDQhxxxBFHHHHEEUccccQRRxzxVriJJ0ZDKNOLkElwXxySzlmf8dq09qLysdkvpY+ek9riuNllzOwi2LdepbS+RlHNVQrAGw9YuRCWMTFHfgAAAABJRU5ErkJggg==)"></span>`,
+    focus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="j-focus-out" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="j-focus-in" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>`,
     guide: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5.5M12 10V8.5a1.5 1.5 0 0 1 3 0V11M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.2 15.3a1.6 1.6 0 0 1 2.4-2.1L9 15"/><path class="j-guide-slash" d="M3 3l18 18"/></svg>`
   };
 
@@ -41,6 +42,7 @@
       <div class="j-rail-group">
         <div class="j-rail-btn" title="Agents">${RAIL.agents}</div>
         <div class="j-rail-btn j-guide-btn" onclick="toggleTouchGuide()">${RAIL.guide}</div>
+        <div class="j-rail-btn j-focus-btn" onclick="toggleImmersive()">${RAIL.focus}</div>
         <div class="j-rail-avatar" title="김재형">JK</div>
         <div class="j-rail-btn" title="사이드바">${RAIL.panel}</div>
       </div>`;
@@ -117,6 +119,18 @@
 
   if (typeof touchGuide !== 'undefined') touchGuide.syncButtons();
 
+  /* ── 집중 모드: 에이전트 화면의 툴바·제목·단계 칩을 숨겨 대화와 결과만 보이게 (Space/→ 로 계속 진행) ── */
+  function setImmersive(on) {
+    document.documentElement.classList.toggle('j-immersive', on);
+    try { localStorage.setItem('immersive', on ? 'on' : 'off'); } catch(e) {}
+    document.querySelectorAll('.j-focus-btn').forEach(b => {
+      b.classList.toggle('on', on);
+      b.title = on ? '집중 모드 끄기 (헤더 보이기)' : '집중 모드 켜기 (헤더 숨기기)';
+    });
+  }
+  window.toggleImmersive = () => setImmersive(!document.documentElement.classList.contains('j-immersive'));
+  setImmersive((() => { try { return localStorage.getItem('immersive') === 'on'; } catch(e) { return false; } })());
+
   /* ── AI message chrome: action icons + sources ── */
   if (typeof DemoPlayer !== 'undefined' && !DemoPlayer.prototype._jWrapped) {
     const origAddMsg = DemoPlayer.prototype.addMsg;
@@ -155,7 +169,7 @@
   };
   const HEX = /#[0-9a-fA-F]{6}\b/g;
   const swap = s => s.replace(HEX, h => MAP[h.toLowerCase()] || h);
-  const SKIP = '.scoring-formula-card, #arch-modal, .arch-svg-wrap, .j-rail';
+  const SKIP = '#arch-modal, .arch-svg-wrap, .j-rail';
   function remapEl(el) {
     if (!el || el.nodeType !== 1 || el.closest(SKIP)) return;
     for (const a of ['style','fill','stroke']) {
