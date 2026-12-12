@@ -166,12 +166,13 @@
   window.setDarkMode = setDarkMode;
   window.toggleTheme = () => setDarkMode(!root.classList.contains('dark'));
 
-  /* 레일(홈·에이전트 화면 왼쪽)에 버튼 추가 — 아바타 위 */
+  /* 레일(홈·에이전트 화면 왼쪽) 아래 카드에 버튼 추가 — 아바타 위 */
   document.querySelectorAll('.j-rail').forEach(rail => {
     const b = document.createElement('div');
     b.className = 'j-rail-btn j-theme-btn';
     b.onclick = window.toggleTheme;
-    rail.insertBefore(b, rail.querySelector('.j-rail-avatar'));
+    const av = rail.querySelector('.j-rail-avatar');
+    av ? av.parentNode.insertBefore(b, av) : rail.appendChild(b);
   });
 
   setDarkMode(root.classList.contains('dark'));

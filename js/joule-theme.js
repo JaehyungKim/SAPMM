@@ -18,18 +18,31 @@
     bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>`
   };
 
+  const RAIL = {
+    chat: `<svg viewBox="0 0 28 28" width="26" height="26"><defs><linearGradient id="jrc__ID__" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A274FF"/><stop offset="1" stop-color="#6A3DF0"/></linearGradient></defs><path d="M11 9.5h12.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H23v3.2c0 .5-.6.8-1 .4l-3.8-3.6H11a2.5 2.5 0 0 1-2.5-2.5V12A2.5 2.5 0 0 1 11 9.5z" fill="#4A22D6"/><path d="M4.5 2.5h13A2.5 2.5 0 0 1 20 5v8.5a2.5 2.5 0 0 1-2.5 2.5H9.6l-3.6 3.4c-.4.4-1 .1-1-.4V16h-.5A2.5 2.5 0 0 1 2 13.5V5a2.5 2.5 0 0 1 2.5-2.5z" fill="url(#jrc__ID__)"/><path d="M6 7.2h8.5M6 10.8h5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    space: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l8.2 4.3c.6.3.6 1.1 0 1.4L12 13.5 3.8 9.2c-.6-.3-.6-1.1 0-1.4z"/><path d="M6.6 11.3l-2.8 1.5c-.6.3-.6 1.1 0 1.4l8.2 4.3 8.2-4.3c.6-.3.6-1.1 0-1.4l-2.8-1.5"/></svg>`,
+    agents: `<svg viewBox="0 0 24 24"><path d="M12 2.2l8.6 4.9v9.8L12 21.8l-8.6-4.9V7.1z" fill="currentColor"/><path d="M12 12v9.8M12 12l8.6-4.9M12 12L3.4 7.1M7.7 4.65l8.6 4.9M16.3 4.65l-8.6 4.9M3.4 12l8.6 4.9M20.6 12L12 16.9" stroke="var(--j-rail-card,#fff)" stroke-width="1.5" fill="none"/></svg>`,
+    panel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>`
+  };
+
   let railSeq = 0;
-  function rail(activeSpace) {
-    const logo = ICON.logo.replace(/__ID__/g, String(++railSeq));
+  function rail() {
+    const id = String(++railSeq);
     const nav = document.createElement('nav');
     nav.className = 'j-rail';
     nav.innerHTML = `
-      <div class="j-rail-logo" title="홈" onclick="router.go('home')">${logo}</div>
-      <div class="j-rail-btn" title="Chat">${ICON.chat}</div>
-      <div class="j-rail-btn ${activeSpace ? 'on' : ''}" title="Spaces" onclick="router.go('home')">${ICON.space}</div>
+      <div class="j-rail-logo" title="홈" onclick="router.go('home')">${ICON.logo.replace(/__ID__/g, id)}</div>
       <div class="j-rail-spacer"></div>
-      <div class="j-rail-btn" title="Agents">${ICON.agents}</div>
-      <div class="j-rail-avatar" title="김재형">JK</div>`;
+      <div class="j-rail-group">
+        <div class="j-rail-btn on" title="Chat">${RAIL.chat.replace(/__ID__/g, id)}</div>
+        <div class="j-rail-btn" title="Spaces" onclick="router.go('home')">${RAIL.space}</div>
+      </div>
+      <div class="j-rail-spacer"></div>
+      <div class="j-rail-group">
+        <div class="j-rail-btn" title="Agents">${RAIL.agents}</div>
+        <div class="j-rail-avatar" title="김재형">JK</div>
+        <div class="j-rail-btn" title="사이드바">${RAIL.panel}</div>
+      </div>`;
     return nav;
   }
 
@@ -39,7 +52,7 @@
     const canvas = document.createElement('div');
     canvas.className = 'j-canvas';
     while (home.firstChild) canvas.appendChild(home.firstChild);
-    home.appendChild(rail(true));
+    home.appendChild(rail());
     home.appendChild(canvas);
     home.classList.add('j-shell');
     canvas.style.marginRight = '10px';
@@ -95,7 +108,7 @@
     canvas.className = 'j-canvas';
     [header, flow, result, arch].forEach(el => el && canvas.appendChild(el));
     sec.innerHTML = '';
-    sec.appendChild(rail(true));
+    sec.appendChild(rail());
     sec.appendChild(canvas);
     sec.appendChild(panel);
     sec.classList.add('j-shell');

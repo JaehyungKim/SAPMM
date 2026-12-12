@@ -80,21 +80,27 @@ body.light .scrollable::-webkit-scrollbar-thumb { background: #C9D0D7; }
 /* ─── Shell layout: rail | canvas | chat ─── */
 body.light .page.j-shell { flex-direction: row !important; background: var(--j-bg); }
 .j-rail {
-  width: 64px; min-width: 64px; display: flex; flex-direction: column; align-items: center;
-  padding: 16px 0 14px; gap: 10px; background: var(--j-bg);
+  width: 76px; min-width: 76px; display: flex; flex-direction: column; align-items: center;
+  padding: 18px 0 12px; background: var(--j-bg);
 }
-.j-rail-logo { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 18px; }
+.j-rail-logo { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.j-rail-logo svg { width: 36px; height: 36px; }
+.j-rail-group {
+  width: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0;
+  background: #FFFFFF; border-radius: 12px; box-shadow: 0 1px 3px rgba(29,45,62,0.08), 0 4px 14px rgba(29,45,62,0.05);
+}
 .j-rail-btn {
-  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-  color: var(--j-text-2); cursor: pointer; background: transparent; transition: background .15s;
+  width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: #1D2D3E; cursor: pointer; background: transparent; transition: background .15s;
 }
-.j-rail-btn:hover { background: #EAECEE; }
-.j-rail-btn.on { background: #E9E4FF; color: var(--j-brand); }
-.j-rail-btn svg { width: 20px; height: 20px; }
+.j-rail-btn:hover { background: #F2F0FA; }
+.j-rail-btn.on { background: #EFEAFF; }
+.j-rail-btn svg { width: 22px; height: 22px; }
+.j-rail-btn.on svg { width: 26px; height: 26px; }
 .j-rail-spacer { flex: 1; }
 .j-rail-avatar {
-  width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#7858FF,#C07BFF);
-  color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%; background: #DCD3FF;
+  color: #5D36FF; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center;
 }
 .j-canvas {
   flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden;
