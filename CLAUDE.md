@@ -13,6 +13,7 @@ SAP S/4HANA 모듈별 AI Agent 시나리오를 시연하는 정적 웹 데모. �
 | `02-scenario-template.md` | 새 시나리오를 기획할 때 |
 | `03-screen-guide.md` | 표준 앱 화면(Fiori/GUI)을 재현할 때 — 구성 규칙과 한국어 용어집 |
 | `04-verification.md` | 변경을 마무리할 때 — 헤드리스 렌더 확인 절차 |
+| `05-joule-ux.md` | Joule 쪽 화면(레일·Spaces·캔버스·대화)을 고칠 때 — Joule Work UX 기준과 차이 목록 |
 | `world.md` | 데이터를 만들 때 — 회사·플랜트·자재·거래처·문서번호 마스터 |
 
 새 시나리오는 `/new-scenario <모듈> <주제>` 스킬(`.claude/skills/new-scenario/`)로 진행한다.
