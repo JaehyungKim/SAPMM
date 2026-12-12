@@ -332,26 +332,27 @@ body.light .thinking-bubble {
   background: var(--j-surface); border: 1px solid var(--j-border); border-left: 1px solid var(--j-border);
   border-radius: var(--j-radius); color: var(--j-text);
 }
+/* 추론 진행: 테두리 없는 목록 — 끝난 단계는 ✓, 진행 중 단계는 보라 점 세 개 */
 body.light .thinking-bubble.cot:not(.cot-done) {
-  position: relative; width: 100%; max-width: none; padding: 26px 18px 14px;
-  border: 1px solid #4B3FBF; gap: 0;
+  position: relative; width: 100%; max-width: none; padding: 2px 0; gap: 0;
+  border: none; background: transparent; box-shadow: none;
 }
-body.light .thinking-bubble.cot:not(.cot-done)::before {
-  content: ''; position: absolute; top: 12px; left: 14px; right: 14px; height: 4px; border-radius: 2px;
-  background: #5D36FF; animation: jBarBreathe 1.6s ease-in-out infinite;
-}
+body.light .thinking-bubble.cot:not(.cot-done)::before { content: none; }
 body.light .thinking-bubble.cot:not(.cot-done) > .cot-head { display: none; }
-body.light .cot-steps { gap: 10px; font-size: 14px; color: var(--j-text); }
-body.light .cot-steps li { padding-left: 28px; }
-body.light .cot-steps li.done { opacity: 1; color: var(--j-text); }
-body.light .cot-steps li.done::before { content: '✓'; color: var(--j-text-2); font-weight: 400; left: 4px; }
-body.light .cot-steps li:not(.done)::before {
-  content: ''; left: 0; top: 7px; width: 20px; height: 8px; border-radius: 4px;
-  background: #7858FF; animation: jDotPulse 1s ease-in-out infinite;
+body.light .cot-steps { gap: 10px; font-size: 14px; color: #556B82; }
+body.light .cot-steps li { padding-left: 28px; color: #556B82; animation: cotIn .25s ease-out; }
+body.light .cot-steps li.done { opacity: 1; color: #556B82; }
+body.light .cot-steps li.done::before {
+  content: ''; left: 3px; top: 5px; width: 12px; height: 7px; border: solid #556B82; border-width: 0 0 1.6px 1.6px;
+  transform: rotate(-45deg); transform-origin: center; background: none;
 }
-@keyframes jDotPulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-@keyframes jBarBreathe { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { body.light .thinking-bubble.cot:not(.cot-done)::before, body.light .cot-steps li:not(.done)::before { animation: none; } }
+body.light .cot-steps li:not(.done)::before {
+  content: ''; left: 2px; top: 9px; width: 16px; height: 4px; border-radius: 0;
+  background: radial-gradient(circle, #8B7CF6 1.5px, transparent 1.8px) 0 50% / 6px 4px repeat-x;
+  animation: jDotPulse 1s ease-in-out infinite;
+}
+@keyframes jDotPulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body.light .cot-steps li:not(.done)::before { animation: none; } }
 /* collapsed toggle after reasoning */
 body.light .thinking-bubble.cot-done { padding: 8px 14px; border: 1px solid var(--j-border); border-radius: 10px; max-width: 100%; }
 body.light .thinking-bubble.cot-done[open] { width: 100%; padding: 12px 18px 14px; }

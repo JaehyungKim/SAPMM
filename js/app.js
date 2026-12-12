@@ -155,7 +155,6 @@ demoPlayers['agent1'] = new DemoPlayer({
             </div>
             <div class="action-btn-group" style="margin-top:14px">
               <button class="action-btn action-btn-primary" onclick="demoPlayers['agent1'].next()">✉ 담당자 알림 발송</button>
-              <button class="action-btn action-btn-ghost">나중에</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 알림 발송');
         }, 2550);
@@ -324,7 +323,6 @@ demoPlayers['agent2'] = new DemoPlayer({
           p.addResultCard(`<h4>✉ 메일 발송 준비 완료</h4>
             <div class="action-btn-group">
               <button class="action-btn action-btn-success" onclick="demoPlayers['agent2'].next()">✅ 승인 후 발송</button>
-              <button class="action-btn action-btn-ghost">✏️ 수정하기</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 승인 후 발송');
         }, 2550);
@@ -452,8 +450,6 @@ demoPlayers['agent3'] = new DemoPlayer({
           p.addResultCard(`<h4>💡 권장 조치</h4>
             <div class="action-btn-group">
               <button class="action-btn action-btn-primary" onclick="demoPlayers['agent3'].next()">📅 납기 앞당기기</button>
-              <button class="action-btn action-btn-warning">🏭 대체재고 이동</button>
-              <button class="action-btn action-btn-ghost">👁 상세 분석</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 납기 앞당기기');
         }, 2550);
@@ -576,8 +572,6 @@ demoPlayers['agent4'] = new DemoPlayer({
           p.addResultCard(`<h4>💡 처리 권장</h4>
             <div class="action-btn-group">
               <button class="action-btn action-btn-success" onclick="demoPlayers['agent4'].next()">✅ PO 수정 후 승인</button>
-              <button class="action-btn action-btn-warning">❌ 반려 처리</button>
-              <button class="action-btn action-btn-ghost">📋 계약서 원본 보기</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 승인 처리');
         }, 3100);
@@ -700,7 +694,6 @@ demoPlayers['agent5'] = new DemoPlayer({
           p.addResultCard(`<h4>✉ 메일 발송</h4>
             <div class="action-btn-group">
               <button class="action-btn action-btn-primary" onclick="demoPlayers['agent5'].next()">✅ 즉시 발송</button>
-              <button class="action-btn action-btn-ghost">✏️ 수정</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 즉시 발송');
         }, 2550);
@@ -817,7 +810,6 @@ demoPlayers['agent6'] = new DemoPlayer({
           p.addResultCard(`<h4>📝 PR 생성 완료</h4>
             <div class="action-btn-group">
               <button class="action-btn action-btn-primary" onclick="demoPlayers['agent6'].next()">✅ 승인 요청 발송</button>
-              <button class="action-btn action-btn-ghost">✏️ 수량 수정</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 승인 요청');
         }, 2550);
@@ -957,7 +949,6 @@ demoPlayers['agent7'] = new DemoPlayer({
           p.addResultCard(`<h4>🚚 STO 생성 확인</h4>
             <div class="action-btn-group">
               <button class="action-btn action-btn-success" onclick="demoPlayers['agent7'].next()">✅ 이동오더 생성 확정</button>
-              <button class="action-btn action-btn-ghost">📋 전체 계획 보기</button>
             </div>`);
           touchGuide.showPulse(jYesBtn(p), '👆 이동오더 확정');
         }, 2550);

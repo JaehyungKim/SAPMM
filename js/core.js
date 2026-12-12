@@ -37,7 +37,7 @@ const touchGuide = {
   rings: [],
   hints: [],
   /* 클릭 가이드 켜기/끄기 — 왼쪽 레일 버튼, 설정은 localStorage 에 남는다 */
-  enabled: (() => { try { return localStorage.getItem('touchGuide') !== 'off'; } catch(e) { return true; } })(),
+  enabled: (() => { try { return localStorage.getItem('touchGuide') === 'on'; } catch(e) { return false; } })(),  /* 기본 꺼짐 */
   last: null,
   showPulse(el, label = '👆 여기를 터치하세요') {
     if (!el) return;
@@ -351,6 +351,9 @@ class DemoPlayer {
     const p = this.presets();
     if (!p) return;
     p.innerHTML = '';
+    /* 실제로 진행되는 버튼만 보인다: 강조(다음 단계)·별도 동작이 있는 것. 없으면 첫 버튼 하나 */
+    const live = buttons.filter(b => b.highlight || b.action);
+    buttons = live.length ? live : buttons.slice(0, 1);
     buttons.forEach(b => {
       const btn = document.createElement('button');
       btn.className = 'preset-btn' + (b.highlight ? ' highlight' : '');

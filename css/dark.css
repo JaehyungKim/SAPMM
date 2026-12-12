@@ -484,12 +484,12 @@ html.dark .j-tag-lilac{background:#181038;color:#8975E6}
 html.dark .j-send{border:2px solid var(--j-brand-2)}
 html.dark .j-send::after{background:var(--j-brand-2)}
 html.dark body.light .thinking-bubble{background:var(--j-surface);border:1px solid var(--j-border);border-left:1px solid var(--j-border);color:var(--j-text)}
-html.dark body.light .thinking-bubble.cot:not(.cot-done){border:1px solid #5D52C6}
-html.dark body.light .thinking-bubble.cot:not(.cot-done)::before{background:#5D36FF}
-html.dark body.light .cot-steps{color:var(--j-text)}
-html.dark body.light .cot-steps li.done{color:var(--j-text)}
-html.dark body.light .cot-steps li.done::before{color:var(--j-text-2)}
-html.dark body.light .cot-steps li:not(.done)::before{background:#7858FF}
+html.dark body.light .thinking-bubble.cot:not(.cot-done){border:none;background:transparent}
+html.dark body.light .cot-steps{color:#9FAFC0}
+html.dark body.light .cot-steps li{color:#9FAFC0}
+html.dark body.light .cot-steps li.done{color:#9FAFC0}
+html.dark body.light .cot-steps li.done::before{border:solid #9FAFC0;border-width:0 0 1.6px 1.6px;background:none}
+html.dark body.light .cot-steps li:not(.done)::before{background:radial-gradient(circle, #8B7CF6 1.5px, transparent 1.8px) 0 50% / 6px 4px repeat-x}
 html.dark body.light .thinking-bubble.cot-done{border:1px solid var(--j-border)}
 html.dark body.light .cot-done > summary{color:var(--j-text)}
 html.dark body.light .cot-done .thinking-label{color:var(--j-text)}
