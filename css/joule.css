@@ -97,6 +97,7 @@ body.light .page.j-shell { flex-direction: row !important; background: var(--j-b
 .j-rail-btn.on { background: #F0ECFD; }
 .j-rail-btn svg { width: 20px; height: 20px; }
 .j-rail-ico { display: block; background: currentColor; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.j-rail-btn .j-ico-chat { opacity: .82; }
 .j-guide-slash { display: none; }
 .j-guide-btn.off { color: #8396A8; }
 .j-guide-btn.off .j-guide-slash { display: inline; }
@@ -105,7 +106,6 @@ body.light .page.j-shell { flex-direction: row !important; background: var(--j-b
 .j-focus-btn.on .j-focus-in { display: inline; }
 .j-focus-btn.on { color: #5D36FF; }
 /* 집중 모드: 에이전트 화면 헤더(툴바·제목·단계 칩) 숨김 */
-html.j-immersive .page.j-shell .j-canvas > .page-header,
 html.j-immersive .page.j-shell .j-canvas > .process-flow-bar { display: none; }
 .j-rail-spacer { flex: 1; }
 .j-rail-avatar {
@@ -638,3 +638,112 @@ body.light .scenario-grid { grid-template-rows: none; grid-auto-rows: minmax(min
 .sb-ill { margin: 10px 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--j-bg); border: 1px solid var(--j-border); }
 .sb-ill svg text { font-family: var(--j-font); }
 .sb-card { width: 680px; }
+
+/* ─── 아키텍처 모달: 아키텍처 | 실제 구현 방안 탭 ─── */
+.fz-tabs { display: flex; gap: 4px; margin: -6px 0 16px; border-bottom: 1px solid #D9DFE6; }
+.fz-tabs[hidden] { display: none; }
+.fz-tab { border: none; background: none; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #556B82; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.fz-tab:hover { color: #1D2D3E; }
+.fz-tab.on { color: #0064D9; border-bottom-color: #0064D9; }
+.arch-modal-body.fz-on .arch-legend, .arch-modal-body.fz-on #arch-tour, .arch-modal-body.fz-on .arch-svg-wrap { display: none; }
+.fz-panel { color: #1D2D3E; }
+.fz-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fz-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; background: #EEF1F5; color: #354A5F; }
+.fz-tag.hi { background: #F5FAE5; color: #256F3A; border: 1px solid #BDE986; }
+.fz-tag.mid { background: #FFF8D6; color: #A45D00; border: 1px solid #FFDF72; }
+.fz-meta { font-size: 13px; color: #556B82; }
+.fz-meta::before { content: '·'; margin-right: 8px; color: #A9B4BE; }
+.fz-summary { font-size: 15px; line-height: 1.6; margin: 12px 0; max-width: 90ch; }
+.fz-strip { font-size: 13px; color: #A45D00; background: #FFF8D6; border: 1px solid #FFDF72; border-radius: 8px; padding: 9px 14px; margin-bottom: 16px; }
+.fz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fz-sec { background: #FFFFFF; border: 1px solid #D9DFE6; border-radius: 12px; padding: 16px 18px; }
+.fz-wide { grid-column: 1 / -1; }
+.fz-sec h3 { font-size: 14px; font-weight: 700; margin: 0 0 10px; color: #1D2D3E; }
+.fz-sec p { font-size: 13.5px; line-height: 1.65; margin: 0; color: #354A5F; }
+.fz-note { margin-top: 10px !important; font-size: 12.5px !important; color: #556B82 !important; }
+.fz-api { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fz-api th { text-align: left; font-size: 12px; font-weight: 600; color: #556B82; padding: 6px 10px; border-bottom: 1px solid #D9DFE6; }
+.fz-api td { padding: 8px 10px; border-bottom: 1px solid #EEF1F5; color: #1D2D3E; vertical-align: top; }
+.fz-api tr:last-child td { border-bottom: none; }
+.fz-api td:first-child { font-weight: 600; }
+.fz-st { display: inline-block; font-size: 12px; font-weight: 600; color: #256F3A; background: #F5FAE5; border-radius: 4px; padding: 1px 7px; white-space: nowrap; }
+.fz-flow { list-style: none; counter-reset: fz; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fz-flow li { counter-increment: fz; position: relative; padding-left: 30px; font-size: 13.5px; line-height: 22px; color: #1D2D3E; }
+.fz-flow li::before { content: counter(fz); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #EEF1F5; color: #354A5F; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.fz-risk { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: #354A5F; }
+.fz-road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fz-ph { border: 1px solid #D9DFE6; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.fz-ph b { font-size: 13px; color: #1D2D3E; }
+.fz-ph span { font-size: 12px; color: #556B82; }
+.fz-ph em { font-style: normal; font-size: 12.5px; color: #354A5F; margin-top: 4px; }
+.fz-ph.on { border-color: #0064D9; background: #EBF8FF; }
+.fz-ph.on b { color: #0064D9; }
+
+/* ═══ Joule Spaces 화면 구성 (rail | Spaces | canvas | chat) ═══ */
+.j-spaces { width: 300px; min-width: 300px; display: flex; flex-direction: column; gap: 16px; padding: 22px 18px 16px 6px; overflow-y: auto; background: var(--j-bg); }
+html.j-spaces-off .j-spaces { display: none; }
+.j-sp-head { display: flex; align-items: center; gap: 12px; padding: 6px 0 2px; }
+.j-sp-head h2 { flex: 1; margin: 0; font-size: 20px; font-weight: 700; color: #1D2D3E; }
+.j-sp-new { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid #0064D9; border-radius: 8px; background: #FFFFFF; color: #0064D9; font-size: 15px; font-weight: 600; cursor: pointer; }
+.j-sp-new svg { width: 16px; height: 16px; }
+.j-sp-new:hover { background: #EBF8FF; }
+.j-sp-list { display: flex; flex-direction: column; gap: 12px; }
+.j-sp-card { background: #FFFFFF; border: 1px solid #E5E9EE; border-radius: 12px; padding: 14px 16px 16px; cursor: pointer; transition: border-color .15s; }
+.j-sp-card:hover { border-color: #A9B4BE; }
+.j-sp-card.on { border-color: #758CA4; }
+.j-sp-top { display: flex; align-items: center; gap: 12px; }
+.j-sp-ico { width: 40px; height: 40px; border-radius: 8px; background: #EEF1F5; color: #556B82; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.j-sp-card.on .j-sp-ico { background: #E5EEF8; color: #0064D9; }
+.j-sp-ico svg { width: 20px; height: 20px; }
+.j-sp-tt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.j-sp-tt b { font-size: 15px; font-weight: 700; color: #1D2D3E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.j-sp-card.on .j-sp-tt b { color: #0064D9; }
+.j-sp-tt span { font-size: 13px; color: #556B82; }
+.j-sp-card p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; color: #354A5F; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 캔버스 헤더 */
+body.light .page.j-shell .page-header { flex-wrap: nowrap; align-items: center; gap: 10px; padding: 18px 20px 6px 18px; }
+body.light .page.j-shell .btn-back, body.light .page.j-shell .step-counter, body.light .page.j-shell .btn-demo { display: none; }
+.j-hd-btn { height: 40px; min-width: 40px; padding: 0; border: none; border-radius: 8px; background: transparent; color: #1D2D3E; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
+.j-hd-btn:hover { background: #F2F4F7; }
+.j-hd-btn svg { width: 21px; height: 21px; }
+.j-hd-list { order: 1; background: #EEF1F5; color: #354A5F; }
+.j-hd-text { order: 3; padding: 0 12px; font-size: 15px; font-weight: 600; }
+body.light .page.j-shell .demo-controls { order: 4; margin-left: 0; }
+body.light .page.j-shell .btn-reset.j-hd-btn { padding: 0; color: #1D2D3E; }
+.j-hd-chat { order: 5; }
+.j-hd-chat.on { background: #E9E4FF; color: #5D36FF; }
+body.light .page.j-shell .agent-title {
+  order: 2; flex: 1; flex-basis: auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  font-size: 20px; font-weight: 700; letter-spacing: 0; padding: 0 0 0 6px;
+}
+body.light .page.j-shell .agent-title .agent-num { display: none; }
+body.light .page.j-shell .j-refreshed { margin-left: 0; font-size: 13px; font-weight: 400; color: #556B82; }
+.page.j-shell.j-chat-off > .joule-panel { display: none; }
+
+/* 대화 입력창 */
+body.light .page.j-shell .j-input { cursor: text; }
+.j-input-ph { font-style: normal; }
+.j-ib svg { width: 18px; height: 18px; }
+.j-ib { width: 34px; height: 34px; border-radius: 8px; background: #F2F4F7; color: #354A5F; }
+.j-chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 8px; background: #F2F4F7; color: #354A5F; font-size: 13px; font-weight: 600; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.j-chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+.j-mic { margin-left: auto; background: transparent; }
+.j-ai-note { text-align: center; font-size: 12px; color: #556B82; padding: 6px 0 8px; }
+.j-ai-note u { text-underline-offset: 2px; }
+
+/* 설정 메뉴 */
+.j-settings { position: fixed; z-index: 9500; width: 260px; background: #FFFFFF; border: 1px solid #D9DFE6; border-radius: 12px; box-shadow: 0 8px 28px rgba(29,45,62,.16); padding: 8px; }
+.j-settings[hidden] { display: none; }
+.j-set-h { font-size: 13px; font-weight: 700; color: #556B82; padding: 6px 10px 8px; }
+.j-set-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 8px; cursor: pointer; }
+.j-set-row:hover { background: #F5F6F7; }
+.j-set-row span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.j-set-row b { font-size: 14px; font-weight: 600; color: #1D2D3E; }
+.j-set-row em { font-style: normal; font-size: 12px; color: #556B82; }
+.j-set-row input { position: absolute; opacity: 0; pointer-events: none; }
+.j-set-row i { width: 36px; height: 20px; border-radius: 10px; background: #A9B4BE; position: relative; flex-shrink: 0; transition: background .15s; }
+.j-set-row i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; transition: transform .15s; }
+.j-set-row input:checked + i { background: #0064D9; }
+.j-set-row input:checked + i::after { transform: translateX(16px); }
+.j-set-row input:focus-visible + i { outline: 2px solid #0064D9; outline-offset: 2px; }

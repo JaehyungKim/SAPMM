@@ -1494,7 +1494,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
 
   const CONFIGS = {
     agent1: {
-      headerTitle: '01. Inventory Aging Agent on SAP Business AI Platform',
+      headerTitle: 'M1. Inventory Aging Agent on SAP Business AI Platform',
       userRole: '자재/재고 관리자',
       agentName: 'Inventory Aging Agent',
       extName: 'PO Block & Alert Extension',
@@ -1528,7 +1528,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
       docCode: 'MM-AI-ARCH-01 (Inventory Aging)'
     },
     agent2: {
-      headerTitle: '02. BOM Discontinuation Agent on SAP Business AI Platform',
+      headerTitle: 'M2. BOM Discontinuation Agent on SAP Business AI Platform',
       userRole: '구매/개발 담당자',
       agentName: 'BOM Discontinuation Agent',
       extName: 'SPARQL KG & Supplier Mail Ext.',
@@ -1562,7 +1562,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
       docCode: 'MM-AI-ARCH-02 (BOM Knowledge Graph)'
     },
     agent3: {
-      headerTitle: '03. MRP Exception Triage Agent on SAP Business AI Platform',
+      headerTitle: 'M3. MRP Exception Triage Agent on SAP Business AI Platform',
       userRole: '생산계획 / MRP 컨트롤러',
       agentName: 'MRP Exception Triage Agent',
       extName: 'Reschedule Request & Confirmation Ext.',
@@ -1596,7 +1596,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
       docCode: 'MM-AI-ARCH-03 (MRP Exception Mgmt)'
     },
     agent4: {
-      headerTitle: '04. 3-Way Matching Exception Agent on SAP Business AI Platform',
+      headerTitle: 'M4. 3-Way Matching Exception Agent on SAP Business AI Platform',
       userRole: '구매정산 / AP 회계 담당자',
       agentName: '3-Way Matching Agent',
       extName: 'Contract Verification & FI Post Ext.',
@@ -1630,7 +1630,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
       docCode: 'MM-AI-ARCH-04 (3-Way Matching)'
     },
     agent5: {
-      headerTitle: '05. Supplier Delivery Risk Agent on SAP Business AI Platform',
+      headerTitle: 'M5. Supplier Delivery Risk Agent on SAP Business AI Platform',
       userRole: '구매/조달 리스크 관리자',
       agentName: 'Supplier Delivery Risk Agent',
       extName: 'OTD Scoring & Expediting Mail Ext.',
@@ -1664,7 +1664,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
       docCode: 'MM-AI-ARCH-05 (Supplier Delivery Risk)'
     },
     agent6: {
-      headerTitle: '06. Demand-Driven Ordering Agent on SAP Business AI Platform',
+      headerTitle: 'M6. Demand-Driven Ordering Agent on SAP Business AI Platform',
       userRole: '수요계획 / 자재 발주 담당자',
       agentName: 'Demand Forecast Agent',
       extName: 'SAP-RPT 1.6 Forecast & Auto-PR Ext.',
@@ -1698,7 +1698,7 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
       docCode: 'MM-AI-ARCH-06 (Demand-Driven Ordering)'
     },
     agent7: {
-      headerTitle: '07. Stock Transfer Optimization Agent on SAP Business AI Platform',
+      headerTitle: 'M7. Stock Transfer Optimization Agent on SAP Business AI Platform',
       userRole: '물류 / 멀티플랜트 재고 관리자',
       agentName: 'Stock Transfer Optimizer',
       extName: 'Cross-Plant Balance & STO Ext.',
@@ -1739,13 +1739,13 @@ document.querySelectorAll('.joule-avatar').forEach(el=>{
   });
 
   Object.assign(window.ARCH_MODAL_META, {
-      agent1:{title:'01. 장기/악성 재고 관리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · ERP MCP · HANA PAL · S/4HANA OData',badges:['SAP Business AI Platform','Joule Work','ERP MCP Server','HANA PAL','S/4HANA OData','SMTP Alert']},
-      agent2:{title:'02. 단산 관리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · KG MCP · HANA Cloud Knowledge Graph · SPARQL',badges:['SAP Business AI Platform','Joule Work','KG MCP Server','BOM Knowledge Graph','SPARQL','ERP MCP']},
-      agent3:{title:'03. MRP 예외 관리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · AI Triage Engine · S/4HANA MRP & 구매오더 API',badges:['SAP Business AI Platform','Joule Work','AI Triage','ERP MCP Server','MRP CDS','Purchase Order API']},
-      agent4:{title:'04. 3-Way Matching 예외 처리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · PO-GR-Invoice Matching · 지급보류 해제 & 송장 전기',badges:['SAP Business AI Platform','Joule Work','3-Way Match AI','ERP MCP Server','PO/GR/Invoice CDS','Supplier Invoice API']},
-      agent5:{title:'05. 공급업체 납기 리스크 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · 4-Factor OTD Risk Scoring · HANA Cloud',badges:['SAP Business AI Platform','Joule Work','Risk Scoring Engine','HANA Cloud OTD DB','ERP MCP','Email Gateway']},
-      agent6:{title:'06. 수요 예측 기반 발주 추천 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule · SAP AI Core (SAP-RPT 1.6 Large) · SAP HANA Cloud · 구매요청 · Flexible Workflow',badges:['SAP Business AI Platform','Joule Work','SAP AI Core · SAP-RPT 1.6','SAP HANA Cloud','Flexible Workflow','Purchase Requisition API']},
-      agent7:{title:'07. 창고 재고 이동 최적화 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · Multi-Plant Stock Optimizer · 구매오더(UB) · 납품 · 출고/입고',badges:['SAP Business AI Platform','Joule Work','Stock Optimizer AI','ERP MCP Server','Multi-Plant CDS','PO (UB) & Delivery API']}
+      agent1:{title:'M1. 장기/악성 재고 관리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · ERP MCP · HANA PAL · S/4HANA OData',badges:['SAP Business AI Platform','Joule Work','ERP MCP Server','HANA PAL','S/4HANA OData','SMTP Alert']},
+      agent2:{title:'M2. 단산 관리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · KG MCP · HANA Cloud Knowledge Graph · SPARQL',badges:['SAP Business AI Platform','Joule Work','KG MCP Server','BOM Knowledge Graph','SPARQL','ERP MCP']},
+      agent3:{title:'M3. MRP 예외 관리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · AI Triage Engine · S/4HANA MRP & 구매오더 API',badges:['SAP Business AI Platform','Joule Work','AI Triage','ERP MCP Server','MRP CDS','Purchase Order API']},
+      agent4:{title:'M4. 3-Way Matching 예외 처리 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · PO-GR-Invoice Matching · 지급보류 해제 & 송장 전기',badges:['SAP Business AI Platform','Joule Work','3-Way Match AI','ERP MCP Server','PO/GR/Invoice CDS','Supplier Invoice API']},
+      agent5:{title:'M5. 공급업체 납기 리스크 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · 4-Factor OTD Risk Scoring · HANA Cloud',badges:['SAP Business AI Platform','Joule Work','Risk Scoring Engine','HANA Cloud OTD DB','ERP MCP','Email Gateway']},
+      agent6:{title:'M6. 수요 예측 기반 발주 추천 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule · SAP AI Core (SAP-RPT 1.6 Large) · SAP HANA Cloud · 구매요청 · Flexible Workflow',badges:['SAP Business AI Platform','Joule Work','SAP AI Core · SAP-RPT 1.6','SAP HANA Cloud','Flexible Workflow','Purchase Requisition API']},
+      agent7:{title:'M7. 창고 재고 이동 최적화 Agent — 아키텍처',subtitle:'SAP Business AI Platform · Joule Work · Multi-Plant Stock Optimizer · 구매오더(UB) · 납품 · 출고/입고',badges:['SAP Business AI Platform','Joule Work','Stock Optimizer AI','ERP MCP Server','Multi-Plant CDS','PO (UB) & Delivery API']}
     });
 
   console.log('✅ SAP Architecture Center style diagrams built for all 7 agents.');

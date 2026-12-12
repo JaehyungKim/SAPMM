@@ -166,15 +166,7 @@
   window.setDarkMode = setDarkMode;
   window.toggleTheme = () => setDarkMode(!root.classList.contains('dark'));
 
-  /* 레일(홈·에이전트 화면 왼쪽) 아래 카드에 버튼 추가 — 아바타 위 */
-  document.querySelectorAll('.j-rail').forEach(rail => {
-    const b = document.createElement('div');
-    b.className = 'j-rail-btn j-theme-btn';
-    b.onclick = window.toggleTheme;
-    const av = rail.querySelector('.j-rail-avatar');
-    av ? av.parentNode.insertBefore(b, av) : rail.appendChild(b);
-  });
-
+  /* 다크 모드 전환은 왼쪽 레일의 설정 메뉴에서 (js/joule-theme.js) */
   setDarkMode(root.classList.contains('dark'));
   /* UI5 가 나중에 로드되면 그때 테마 적용 */
   window.addEventListener('load', () => {
