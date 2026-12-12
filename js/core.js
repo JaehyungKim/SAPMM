@@ -36,9 +36,14 @@ const touchGuide = {
   overlay: document.getElementById('touch-overlay'),
   rings: [],
   hints: [],
+  /* 클릭 가이드 켜기/끄기 — 왼쪽 레일 버튼, 설정은 localStorage 에 남는다 */
+  enabled: (() => { try { return localStorage.getItem('touchGuide') !== 'off'; } catch(e) { return true; } })(),
+  last: null,
   showPulse(el, label = '👆 여기를 터치하세요') {
     if (!el) return;
     this.hideAll();
+    this.last = { el, label };
+    if (!this.enabled) return;
     const rect = el.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -60,8 +65,24 @@ const touchGuide = {
     this.rings.forEach(r => r.remove());
     this.hints.forEach(h => h.remove());
     this.rings = []; this.hints = [];
+    this.last = null;
+  },
+  setEnabled(on) {
+    this.enabled = on;
+    try { localStorage.setItem('touchGuide', on ? 'on' : 'off'); } catch(e) {}
+    const last = this.last;
+    if (!on) { this.hideAll(); this.last = last; }
+    else if (last && last.el.isConnected && last.el.offsetParent) this.showPulse(last.el, last.label);
+    this.syncButtons();
+  },
+  syncButtons() {
+    document.querySelectorAll('.j-guide-btn').forEach(b => {
+      b.classList.toggle('off', !this.enabled);
+      b.title = this.enabled ? '클릭 가이드 끄기' : '클릭 가이드 켜기';
+    });
   }
 };
+window.toggleTouchGuide = () => touchGuide.setEnabled(!touchGuide.enabled);
 
 /* ─── RIPPLE ─────────────────────────────── */
 document.addEventListener('click', e => {
@@ -449,7 +470,7 @@ function jConfirmClick(btn, yes) {
 setTimeout(() => {
   const c = document.getElementById('card1');
   const home = document.getElementById('home');
-  if (c && home && home.classList.contains('active')) {
+  if (c && home && home.classList.contains('active') && touchGuide.enabled) {
     c.classList.add('pulse-guide');
     touchGuide.showPulse(c, '👆 카드를 터치해 데모 시작');
     setTimeout(() => {
