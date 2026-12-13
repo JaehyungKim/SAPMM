@@ -743,7 +743,7 @@ body.light .page.j-shell .btn-back, body.light .page.j-shell .step-counter, body
 .j-hd-btn:hover { background: #EEF0F3; }
 .j-hd-btn svg { width: 20px; height: 20px; }
 .j-hd-tile, .j-hd-tile:hover { background: #E1E9F3; color: #024DCC; }
-.j-hd-chat:not(.on) { background: transparent; color: #0E0F11; }
+.j-hd-chat:not(.on), html.j-spaces-off .j-hd-list { background: transparent; color: #0E0F11; }
 .j-hd-list { order: 1; }
 body.light .page.j-shell .demo-controls { order: 2; margin-left: auto; gap: 0; }
 body.light .page.j-shell .btn-reset.j-hd-btn { width: 36px; padding: 0; color: #0E0F11; }
