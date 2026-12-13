@@ -43,11 +43,11 @@
     }
   }
 
-  window.router = {
-    current: 'home',
-    go: function(id) {
-      try { goTo(id); } catch(e) { console.error('nav error', e); }
-    }
+  /* core.js 의 router 객체를 그대로 고친다 — HTML onclick 의 router.go(...) 는 core.js 의
+     전역 const router 를 가리키므로, 새 객체로 바꾸면 그쪽에는 자동 시작이 적용되지 않는다 */
+  window.router.current = 'home';
+  window.router.go = function(id) {
+    try { goTo(id); } catch(e) { console.error('nav error', e); }
   };
 
   /* Ensure home is visible on initial load */
