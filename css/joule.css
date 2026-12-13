@@ -466,12 +466,14 @@ body.light #risk-scoring .agent-title { -webkit-text-fill-color: var(--j-text) !
 .ba-next { margin-top: 10px; padding: 7px 14px; border-radius: 8px; border: none; background: #5D36FF; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
 
 /* ═══ 스토리 모드 ═══ */
-.story-cta { margin: 16px 48px 0; padding: 18px 22px; border-radius: 16px; background: #FFFFFF; border: 1px solid #D6CCFF; color: #1D2D3E; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.story-cta { margin: 16px 48px 0; padding: 24px 28px; border-radius: 16px; background: #F4F1FF; border: 1px solid #C9BCFF; box-shadow: 0 0 0 4px #FAF8FF, 0 6px 20px rgba(80, 46, 245, .08); color: #1D2D3E; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .story-cta-txt { flex: 1; min-width: 240px; display: flex; flex-direction: column; }
-.story-cta-eyebrow { order: 3; font-size: 12px; font-weight: 600; color: #556B82; margin-top: 8px; }
-.story-cta-title { font-size: 18px; font-weight: 700; }
-.story-cta-sub { font-size: 13px; color: #354A5F; margin-top: 4px; }
-.story-cta button { padding: 10px 18px; border-radius: 10px; border: none; background: #5D36FF; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+.story-cta-eyebrow { align-self: flex-start; font-size: 12px; font-weight: 700; color: #502EF5; background: #E4DCFF; border-radius: 999px; padding: 4px 10px; margin-bottom: 10px; }
+.story-cta-title { font-size: 21px; font-weight: 700; color: #0E0F11; }
+.story-cta-sub { font-size: 13px; line-height: 1.6; color: #4A4F66; margin-top: 6px; }
+.story-cta button { padding: 13px 24px; border-radius: 12px; border: none; background: #5D36FF; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(93, 54, 255, .28); transition: background .15s, transform .15s; }
+.story-cta button:hover { background: #4B26F0; transform: translateY(-1px); }
+.story-cta button:focus-visible { outline: 2px solid #5D36FF; outline-offset: 3px; }
 #story-bar { position: fixed; left: 36%; bottom: 14px; transform: translateX(-50%); z-index: 9000; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); background: #1D2D3E; color: #fff; border-radius: 24px; padding: 7px 8px 7px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: 13px; }
 #story-bar[hidden] { display: none; }
 .sb-step { font-weight: 700; color: #B9A8FF; white-space: nowrap; }

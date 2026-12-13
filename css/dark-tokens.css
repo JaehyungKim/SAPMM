@@ -72,3 +72,9 @@ html.dark .j-rail-btn { color: #E3E6EA; }
 /* 모듈 탭 · 주요 버튼: 흰 글자를 얹는 배경은 진한 색 유지 */
 html.dark .mod-tab.on { background: #5D36FF; border-color: #5D36FF; color: #fff; }
 html.dark body.light .action-btn-primary { background: #0070F2; border-color: #0070F2; color: #fff; }
+
+/* 홈 — 스토리 모드 박스 */
+html.dark .story-cta { background: #1E1A3A; border-color: #4A3D99; box-shadow: 0 0 0 4px rgba(93, 54, 255, .12), 0 6px 20px rgba(0, 0, 0, .3); }
+html.dark .story-cta-eyebrow { background: #342A73; color: #CFC4FF; }
+html.dark .story-cta-title { color: #F2F3F5; }
+html.dark .story-cta-sub { color: #B4B9C8; }
