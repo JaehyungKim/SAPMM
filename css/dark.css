@@ -704,7 +704,7 @@ html.dark .j-cv-all{color:#A5ADBD}
 html.dark .j-hd-btn{border:none;background:transparent;color:#DFE1E5}
 html.dark .j-hd-btn:hover{background:#212428}
 html.dark .j-hd-tile, html.dark .j-hd-tile:hover{background:#1F2832;color:#5D99FD}
-html.dark .j-hd-chat:not(.on), html.dark.j-spaces-off .j-hd-list{background:transparent;color:#DFE1E5}
+html.dark .j-hd-chat:not(.on), html.dark.j-spaces-off .j-hd-list, html.dark.j-spaces-off .j-ph-list{background:transparent;color:#DFE1E5}
 html.dark body.light .page.j-shell .btn-reset.j-hd-btn{color:#DFE1E5}
 html.dark body.light .page.j-shell .agent-title{color:#DFE1E5}
 html.dark body.light .page.j-shell .j-refreshed{color:#A5ADBD}

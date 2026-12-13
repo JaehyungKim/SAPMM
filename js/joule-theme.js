@@ -25,6 +25,7 @@
     mic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>`,
     space: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>`,
     sideL: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><rect x="5.5" y="6.5" width="4" height="11" rx="1" fill="currentColor" stroke="none"/></svg>`,
+    sideLoff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg>`,
     sideR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/></svg>`,
     sideRon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><rect x="14.5" y="6.5" width="4" height="11" rx="1" fill="currentColor" stroke="none"/></svg>`,
     more: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>`,
@@ -158,6 +159,7 @@
       <a class="j-cv-all" onclick="router.go('home')">모두 보기</a>`;
     return box;
   }
+  const LIST_ICO = `<span class="j-ico-on">${ICON.sideL}</span><span class="j-ico-off">${ICON.sideLoff}</span>`;
   window.toggleSpaces = () => {
     const off = document.documentElement.classList.toggle('j-spaces-off');
     try { localStorage.setItem('spaces', off ? 'off' : 'on'); } catch(e) {}
@@ -231,7 +233,7 @@
     };
 
     // 캔버스 툴바: [목록] … [초기화] [구현 방안] [대화창] [더보기] / 큰 제목 · 방금 업데이트됨
-    header.prepend(mkBtn('j-hd-tile j-hd-list', ICON.sideL, '목록 보이기/숨기기', () => window.toggleSpaces()));
+    header.prepend(mkBtn('j-hd-tile j-hd-list', LIST_ICO, '목록 보이기/숨기기', () => window.toggleSpaces()));
     const ctrls = header.querySelector('.demo-controls');
     const reset = ctrls && ctrls.querySelector('.btn-reset');
     if (reset) { reset.innerHTML = ICON.refresh; reset.title = '초기화'; reset.classList.add('j-hd-btn'); }
@@ -250,7 +252,7 @@
     // 대화 머리: [목록(대화 모드)] 제목 · 더보기 · 닫기(Spaces 모드)
     const ph = panel.querySelector('.joule-panel-header');
     if (ph) {
-      ph.innerHTML = `<button class="j-hd-btn j-hd-tile j-ph-list" type="button" title="목록 보이기/숨기기">${ICON.sideL}</button><span class="j-chat-title">${plainTitle}</span><button class="j-ic j-more" type="button" title="더보기">${ICON.more}</button><button class="j-ic j-ph-x" type="button" title="대화창 닫기">✕</button>`;
+      ph.innerHTML = `<button class="j-hd-btn j-hd-tile j-ph-list" type="button" title="목록 보이기/숨기기">${LIST_ICO}</button><span class="j-chat-title">${plainTitle}</span><button class="j-ic j-more" type="button" title="더보기">${ICON.more}</button><button class="j-ic j-ph-x" type="button" title="대화창 닫기">✕</button>`;
       ph.querySelector('.j-ph-list').onclick = () => window.toggleSpaces();
       ph.querySelector('.j-more').onclick = function (e) { openJMenu(this, id, e); };
       ph.querySelector('.j-ph-x').onclick = toggleChat;
