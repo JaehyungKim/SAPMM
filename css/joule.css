@@ -4,12 +4,12 @@
    Left rail · white canvas · Joule chat panel
 ═══════════════════════════════════════════════════════════════ */
 :root, body, body.light {
-  --j-bg:          #F5F6F7;
+  --j-bg:          #F7F8F9;
   --j-surface:     #FFFFFF;
-  --j-border:      #E5E5E5;
+  --j-border:      #E2E3E7;
   --j-border-ctl:  #BCC3CA;
-  --j-text:        #1D2D3E;
-  --j-text-2:      #556B82;
+  --j-text:        #0E0F11;
+  --j-text-2:      #586278;
   --j-text-3:      #8396A8;
   --j-link:        #0064D9;
   --j-link-hover:  #0057BB;
@@ -17,7 +17,7 @@
   --j-brand-2:     #7858FF;
   --j-brand-soft:  #F3F0FF;
   --j-brand-line:  #D6CCFF;
-  --j-user:        #E8EDF4;
+  --j-user:        #D0DDEE;
   --j-neg:         #AA0808;
   --j-neg-icon:    #D20A0A;
   --j-neg-bg:      #FFEBEB;
@@ -679,58 +679,155 @@ body.light .scenario-grid { grid-template-rows: none; grid-auto-rows: minmax(min
 .fz-ph.on { border-color: #0064D9; background: #EBF8FF; }
 .fz-ph.on b { color: #0064D9; }
 
-/* ═══ Joule Spaces 화면 구성 (rail | Spaces | canvas | chat) ═══ */
-.j-spaces { width: 300px; min-width: 300px; display: flex; flex-direction: column; gap: 16px; padding: 22px 18px 16px 6px; overflow-y: auto; background: var(--j-bg); }
-html.j-spaces-off .j-spaces { display: none; }
-.j-sp-head { display: flex; align-items: center; gap: 12px; padding: 6px 0 2px; }
-.j-sp-head h2 { flex: 1; margin: 0; font-size: 20px; font-weight: 700; color: #1D2D3E; }
-.j-sp-new { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 1px solid #0064D9; border-radius: 8px; background: #FFFFFF; color: #0064D9; font-size: 15px; font-weight: 600; cursor: pointer; }
-.j-sp-new svg { width: 16px; height: 16px; }
-.j-sp-new:hover { background: #EBF8FF; }
-.j-sp-list { display: flex; flex-direction: column; gap: 12px; }
-.j-sp-card { background: #FFFFFF; border: 1px solid #E5E9EE; border-radius: 12px; padding: 14px 16px 16px; cursor: pointer; transition: border-color .15s; }
-.j-sp-card:hover { border-color: #A9B4BE; }
-.j-sp-card.on { border-color: #758CA4; }
-.j-sp-top { display: flex; align-items: center; gap: 12px; }
-.j-sp-ico { width: 40px; height: 40px; border-radius: 8px; background: #EEF1F5; color: #556B82; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.j-sp-card.on .j-sp-ico { background: #E5EEF8; color: #0064D9; }
-.j-sp-ico svg { width: 20px; height: 20px; }
-.j-sp-tt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.j-sp-tt b { font-size: 15px; font-weight: 700; color: #1D2D3E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.j-sp-card.on .j-sp-tt b { color: #0064D9; }
-.j-sp-tt span { font-size: 13px; color: #556B82; }
-.j-sp-card p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; color: #354A5F; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* ═══ Joule Work 화면 구성 — 사용자 스크린샷 기준 (docs/harness/05-joule-ux.md)
+   rail | 목록(Spaces · Conversations) | canvas | chat
+   색: 글자 #0E0F11 · 본문 #2F3541 · 보조 #586278 · 활성 #024DCC · 선 #E2E3E7 · 선택 테두리 #717C91 · 타일 #E1E9F3 ═══ */
 
-/* 캔버스 헤더 */
-body.light .page.j-shell .page-header { flex-wrap: nowrap; align-items: center; gap: 10px; padding: 18px 20px 6px 18px; }
+/* 레일: 모드에 따라 Chat / Spaces 선택 */
+.j-rail-btn .j-on { display: none; }
+.j-rail-btn .j-off, .j-rail-btn .j-on { display: contents; }
+.j-rail-btn .j-on { display: none; }
+html:not(.j-mode-chat) .j-rail-agent .j-rb-space,
+html.j-mode-chat .j-rail-agent .j-rb-chat { background: #F0ECFD; }
+html:not(.j-mode-chat) .j-rail-agent .j-rb-space .j-off,
+html.j-mode-chat .j-rail-agent .j-rb-chat .j-off { display: none; }
+html:not(.j-mode-chat) .j-rail-agent .j-rb-space .j-on,
+html.j-mode-chat .j-rail-agent .j-rb-chat .j-on { display: contents; }
+
+/* 왼쪽 목록 공통 */
+.j-side { width: 300px; min-width: 300px; display: flex; flex-direction: column; gap: 14px; padding: 22px 20px 16px 8px; overflow-y: auto; background: var(--j-bg); }
+html:not(.j-mode-chat) .j-convs, html.j-mode-chat .j-spaces, html.j-spaces-off .j-side { display: none; }
+.j-sp-head { display: flex; align-items: center; gap: 6px; padding: 4px 0 8px; }
+.j-sp-head h2 { flex: 1; margin: 0; font-size: 17px; font-weight: 700; color: #0E0F11; }
+.j-ic { width: 32px; height: 32px; border: none; border-radius: 8px; background: transparent; color: #0E0F11; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
+button.j-ic { cursor: pointer; }
+button.j-ic:hover { background: #EEF0F3; }
+.j-ic svg { width: 18px; height: 18px; }
+.j-sp-new { display: inline-flex; height: 36px; margin-left: 6px; border: 1px solid #024DCC; border-radius: 8px; overflow: hidden; background: #FFFFFF; }
+.j-sp-new button { border: none; background: transparent; color: #024DCC; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; cursor: pointer; }
+.j-sp-new button + button { border-left: 1px solid #024DCC; padding: 0 10px; }
+.j-sp-new button:hover { background: #EBF3FF; }
+.j-sp-new svg { width: 16px; height: 16px; }
+.j-sp-group { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #586278; padding: 6px 6px 0 14px; }
+.j-sp-group svg { width: 16px; height: 16px; }
+.j-sp-list { display: flex; flex-direction: column; gap: 16px; }
+.j-sp-card { background: #F7F8F9; border: 1px solid #E2E3E7; border-radius: 12px; padding: 16px; cursor: pointer; }
+.j-sp-card:hover { border-color: #A9B0BC; }
+.j-sp-card.on { background: #FFFFFF; border-color: #717C91; }
+.j-sp-top { display: flex; align-items: center; gap: 12px; }
+.j-sp-ico { width: 44px; height: 44px; border-radius: 8px; background: #E2E3E7; color: #586278; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.j-sp-card.on .j-sp-ico { background: #E1E9F3; color: #024DCC; }
+.j-sp-ico svg { width: 20px; height: 20px; }
+.j-sp-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.j-sp-tt b { font-size: 14.5px; font-weight: 700; color: #0E0F11; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.j-sp-card.on .j-sp-tt b { color: #024DCC; }
+.j-sp-tt span { font-size: 12.5px; color: #586278; }
+.j-sp-card p { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: #2F3541; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.j-cv-new { width: 46px; height: 36px; margin-left: 6px; border: 1px solid #024DCC; border-radius: 8px; background: #FFFFFF; color: #024DCC; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.j-cv-new svg { width: 18px; height: 18px; }
+.j-cv-list { display: flex; flex-direction: column; gap: 4px; }
+.j-cv-item { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px 0 16px; border: 1px solid transparent; border-radius: 6px; font-size: 14.5px; color: #0E0F11; cursor: pointer; }
+.j-cv-item:hover { background: #EEF0F3; }
+.j-cv-item > span:first-child { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.j-cv-item.on { background: #FFFFFF; border-color: #717C91; color: #024DCC; font-weight: 600; }
+.j-cv-ag { display: inline-flex; color: #0E0F11; }
+.j-cv-ag svg { width: 18px; height: 18px; }
+.j-cv-all { font-size: 12.5px; color: #586278; padding: 4px 16px; cursor: pointer; }
+
+/* 캔버스 툴바 · 큰 제목 */
+body.light .page.j-shell .page-header { flex-wrap: wrap; align-items: center; gap: 6px; padding: 22px 26px 4px 24px; }
 body.light .page.j-shell .btn-back, body.light .page.j-shell .step-counter, body.light .page.j-shell .btn-demo { display: none; }
-.j-hd-btn { height: 40px; min-width: 40px; padding: 0; border: none; border-radius: 8px; background: transparent; color: #1D2D3E; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
-.j-hd-btn:hover { background: #F2F4F7; }
-.j-hd-btn svg { width: 21px; height: 21px; }
-.j-hd-list { order: 1; background: #EEF1F5; color: #354A5F; }
-.j-hd-text { order: 3; padding: 0 12px; font-size: 15px; font-weight: 600; }
-body.light .page.j-shell .demo-controls { order: 4; margin-left: 0; }
-body.light .page.j-shell .btn-reset.j-hd-btn { padding: 0; color: #1D2D3E; }
-.j-hd-chat { order: 5; }
-.j-hd-chat.on { background: #E9E4FF; color: #5D36FF; }
+.j-hd-btn { width: 36px; height: 36px; padding: 0; border: none; border-radius: 8px; background: transparent; color: #0E0F11; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.j-hd-btn:hover { background: #EEF0F3; }
+.j-hd-btn svg { width: 20px; height: 20px; }
+.j-hd-tile, .j-hd-tile:hover { background: #E1E9F3; color: #024DCC; }
+.j-hd-chat:not(.on) { background: transparent; color: #0E0F11; }
+.j-hd-list { order: 1; }
+body.light .page.j-shell .demo-controls { order: 2; margin-left: auto; gap: 0; }
+body.light .page.j-shell .btn-reset.j-hd-btn { width: 36px; padding: 0; color: #0E0F11; }
+.j-hd-bulb { order: 3; } .j-hd-chat { order: 4; } .j-hd-more { order: 5; }
 body.light .page.j-shell .agent-title {
-  order: 2; flex: 1; flex-basis: auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  font-size: 20px; font-weight: 700; letter-spacing: 0; padding: 0 0 0 6px;
+  order: 10; flex: 1 1 100%; display: flex; flex-direction: row; align-items: baseline; gap: 16px;
+  font-size: 34px; font-weight: 400; letter-spacing: -0.2px; color: #0E0F11; padding: 30px 0 6px 2px;
 }
 body.light .page.j-shell .agent-title .agent-num { display: none; }
-body.light .page.j-shell .j-refreshed { margin-left: 0; font-size: 13px; font-weight: 400; color: #556B82; }
+body.light .page.j-shell .j-refreshed { margin-left: auto; font-size: 14px; font-weight: 400; color: #586278; }
 .page.j-shell.j-chat-off > .joule-panel { display: none; }
+.page.j-shell.j-chat-off > .j-canvas { margin-right: 10px; }
 
-/* 대화 입력창 */
-body.light .page.j-shell .j-input { cursor: text; }
-.j-input-ph { font-style: normal; }
-.j-ib svg { width: 18px; height: 18px; }
-.j-ib { width: 34px; height: 34px; border-radius: 8px; background: #F2F4F7; color: #354A5F; }
-.j-chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 8px; background: #F2F4F7; color: #354A5F; font-size: 13px; font-weight: 600; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.j-chip svg { width: 16px; height: 16px; flex-shrink: 0; }
-.j-mic { margin-left: auto; background: transparent; }
-.j-ai-note { text-align: center; font-size: 12px; color: #556B82; padding: 6px 0 8px; }
+/* 위젯 영역 머리 + 위젯 */
+body.light .page.j-shell .result-panel { padding: 8px 26px 28px 24px; gap: 18px; }
+body.light .page.j-shell .result-title { display: flex; align-items: center; gap: 4px; padding: 8px 0 4px; }
+body.light .page.j-shell .result-title > span { font-size: 16px; font-weight: 700; color: #0E0F11; margin-right: 8px; }
+.result-panel.j-folded .result-card { display: none; }
+.result-panel.j-folded .j-rt-fold svg { transform: rotate(-90deg); }
+body.light .page.j-shell .result-card, body.light .page.j-shell .db-card { border: 1px solid #E2E3E7; border-radius: 16px; padding: 24px 24px 16px; }
+body.light .page.j-shell .result-card:has(> .db-card) { border: none; padding: 0; }
+body.light .page.j-shell .result-card h4, body.light .page.j-shell .db-hdr-title { font-size: 15px; font-weight: 600; color: #0E0F11; }
+body.light .page.j-shell .db-hdr-sub { font-size: 12.5px; color: #2F3541; }
+.j-w-upd { margin-top: 20px; font-size: 12.5px; color: #586278; }
+
+/* 대화 패널 (Spaces 모드: 오른쪽 · 대화 모드: 전체) */
+body.light .page.j-shell .joule-panel-header { display: flex; align-items: center; gap: 4px; padding: 22px 16px 10px 22px; }
+.j-ph-list { display: none; margin-right: 10px; }
+.j-chat-title { font-size: 16px; font-weight: 700; color: #0E0F11; }
+.j-ph-x { font-size: 18px; color: #0E0F11; }
+.j-ts { align-self: center; font-size: 12.5px; color: #586278; padding: 4px 0 2px; }
+body.light .page.j-shell .chat-msg.user { flex-direction: column; align-items: flex-end; gap: 6px; }
+body.light .page.j-shell .chat-msg.user .bubble { background: #D0DDEE; color: #0E0F11; border-radius: 18px; padding: 10px 16px; font-size: 14.5px; line-height: 1.5; }
+.j-edit { display: inline-flex; color: #586278; margin-right: 6px; }
+.j-edit svg { width: 18px; height: 18px; }
+body.light .page.j-shell .chat-msg.ai .bubble { font-size: 15px; color: #0E0F11; }
+body.light .page.j-shell .chat-table-wrap { border: none; border-radius: 0; }
+body.light .page.j-shell .chat-table { border-collapse: collapse; }
+body.light .page.j-shell .chat-table th, body.light .page.j-shell .chat-table td { border: 1px solid #E2E3E7; padding: 7px 10px; color: #0E0F11; }
+body.light .page.j-shell .chat-table thead tr, body.light .page.j-shell .chat-table thead th { background: #F7F8F9; }
+.j-space-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: 34px; padding: 0 12px; border: 1px solid #E2E3E7; border-radius: 17px; background: #FFFFFF; font-size: 13.5px; color: #586278; cursor: pointer; white-space: nowrap; overflow: hidden; }
+.j-space-link b { font-weight: 600; color: #0E0F11; overflow: hidden; text-overflow: ellipsis; }
+.j-space-link svg { width: 16px; height: 16px; flex-shrink: 0; color: #0E0F11; }
+.j-space-link svg:first-child { color: #5D36FF; }
+.j-space-link:hover { border-color: #A9B0BC; }
+.j-msg-actions { gap: 16px; color: #586278; padding-top: 10px; }
+.j-msg-actions svg { width: 18px; height: 18px; }
+.j-sources { font-size: 14px; font-weight: 600; color: #586278; }
+.j-sources b { background: #D9CDFF; color: #5836FF; min-width: 34px; height: 22px; border-radius: 11px; font-size: 13.5px; padding: 0 6px; }
+
+/* 입력창 */
+body.light .page.j-shell .j-input {
+  margin: 6px 16px 6px; border: 2px solid transparent; border-radius: 8px; padding: 16px 14px 12px; cursor: text;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(90deg, #83AEFF, #9083FF) border-box;
+  box-shadow: 0 0 0 4px #F2F0FF;
+}
+.j-input-ph { font-size: 15px; font-style: italic; color: #586278; padding: 0 2px 18px; }
+.j-input-bar { gap: 6px; }
+.j-ib { width: 32px; height: 32px; border-radius: 8px; background: transparent; color: #532FFF; display: inline-flex; align-items: center; justify-content: center; }
+.j-ib svg { width: 20px; height: 20px; }
+.j-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; background: transparent; color: #532FFF; font-size: 13px; font-weight: 600; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.j-chip svg { width: 17px; height: 17px; flex-shrink: 0; }
+.j-mic { margin-left: auto; }
+.j-ai-note { text-align: center; font-size: 12.5px; color: #2F3541; padding: 8px 0 10px; }
 .j-ai-note u { text-underline-offset: 2px; }
+
+/* 대화 모드: 캔버스 숨기고 대화를 가운데 큰 패널로 */
+html.j-mode-chat .page.j-shell > .j-canvas { display: none; }
+html.j-mode-chat body.light .page.j-shell > .joule-panel {
+  flex: 1; width: auto; margin: 10px 10px 10px 0; background: #FFFFFF !important;
+  border: 1px solid #E2E3E7 !important; border-radius: 16px; overflow: hidden;
+}
+html.j-mode-chat .j-ph-list { display: inline-flex; }
+html.j-mode-chat .j-ph-x { display: none; }
+html.j-mode-chat body.light .page.j-shell .joule-panel-header { padding: 22px 26px 12px 24px; }
+html.j-mode-chat .j-chat-title { font-size: 16px; flex: 1; }
+html.j-mode-chat body.light .page.j-shell .chat-window,
+html.j-mode-chat body.light .page.j-shell .chat-presets { width: 100%; max-width: 860px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; }
+html.j-mode-chat body.light .page.j-shell .j-input { width: calc(100% - 32px); max-width: 750px; margin: 6px auto; box-sizing: border-box; }
+html.j-mode-chat .j-space-link b { max-width: none; }
+
+/* 더보기 메뉴 */
+.j-menu { position: fixed; z-index: 9500; min-width: 180px; background: #FFFFFF; border: 1px solid #E2E3E7; border-radius: 10px; box-shadow: 0 8px 24px rgba(14,15,17,.14); padding: 6px; display: flex; flex-direction: column; }
+.j-menu[hidden] { display: none; }
+.j-menu button { border: none; background: transparent; text-align: left; padding: 9px 12px; border-radius: 6px; font-size: 14px; color: #0E0F11; cursor: pointer; }
+.j-menu button:hover { background: #F2F4F7; }
 
 /* 설정 메뉴 */
 .j-settings { position: fixed; z-index: 9500; width: 260px; background: #FFFFFF; border: 1px solid #D9DFE6; border-radius: 12px; box-shadow: 0 8px 28px rgba(29,45,62,.16); padding: 8px; }
