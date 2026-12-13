@@ -230,7 +230,15 @@ class DemoPlayer {
     this.next();
   }
 
+  /* 추론이 진행 중이거나 방금 단계를 시작했으면 다음 단계로 넘어가지 않는다 —
+     겹쳐 실행되면 응답 순서가 뒤섞이고 뒤 단계의 추론 목록이 중간에 끊긴다 */
+  busy() {
+    return (this._thinking && this._thinking.length > 0) || Date.now() < (this._busyUntil || 0);
+  }
+
   next() {
+    if (this.busy()) return;
+    this._busyUntil = Date.now() + 700;
     if (this.curStep >= this.steps.length) { this._complete(); return; }
     const stepFn = this.steps[this.curStep];
     stepFn(this);
@@ -240,6 +248,9 @@ class DemoPlayer {
 
   reset() {
     clearTimeout(this.autoTimer);
+    (this._thinking || []).forEach(t => clearInterval(t.timer));
+    this._thinking = [];
+    this._busyUntil = 0;
     this.curStep = 0;
     this.playing = false;
     const btn = document.getElementById(this.id.replace('agent','a') + '-btn');
@@ -288,7 +299,6 @@ class DemoPlayer {
     if (!chat) return null;
     const wrap = document.createElement('div');
     wrap.className = 'chat-msg ai';
-    wrap.id = `${this.id}-thinking`;
     const steps = Array.isArray(text) ? text : [text];
     wrap.innerHTML = `
       <div class="msg-avatar">J</div>
@@ -301,34 +311,38 @@ class DemoPlayer {
       </div>`;
     chat.appendChild(wrap);
     const list = wrap.querySelector('.cot-steps');
-    let i = 0;
+    /* 버블마다 자기 타이머를 가진다 — 공유 타이머는 다른 버블이 끝날 때 함께 지워졌다 */
+    const t = { el: wrap, list, steps, i: 0, timer: null };
     const showNext = () => {
       const prev = list.lastElementChild;
       if (prev) prev.classList.add('done');
-      if (i >= steps.length) return;
+      if (t.i >= steps.length) { clearInterval(t.timer); return; }
       const li = document.createElement('li');
-      li.textContent = steps[i++];
+      li.textContent = steps[t.i++];
       list.appendChild(li);
       chat.scrollTop = chat.scrollHeight;
     };
     showNext();
-    this._thinkingTimer = setInterval(() => {
-      if (i >= steps.length) { clearInterval(this._thinkingTimer); return; }
-      showNext();
-    }, 550);
+    t.timer = setInterval(showNext, 550);
+    (this._thinking = this._thinking || []).push(t);
     chat.scrollTop = chat.scrollHeight;
     return wrap;
   }
 
   removeThinking() {
-    clearInterval(this._thinkingTimer);
-    const el = document.getElementById(`${this.id}-thinking`);
-    if (!el) return;
+    const t = (this._thinking || []).shift();
+    if (!t) return;
+    clearInterval(t.timer);
+    const el = t.el, list = t.list;
     // 추론이 끝나면 버블을 지우지 않고 접힌 토글로 남겨 다시 볼 수 있게 함
-    el.removeAttribute('id');
     const bubble = el.querySelector('.thinking-bubble');
-    const list = el.querySelector('.cot-steps');
-    if (!bubble || !list) { el.remove(); return; }
+    if (!bubble || !el.isConnected) { el.remove(); return; }
+    // 아직 표시되지 않은 단계가 있으면 채워서 전체 단계가 남도록 함
+    while (t.i < t.steps.length) {
+      const li = document.createElement('li');
+      li.textContent = t.steps[t.i++];
+      list.appendChild(li);
+    }
     list.querySelectorAll('li').forEach(li => li.classList.add('done'));
     const n = list.children.length;
     const details = document.createElement('details');
